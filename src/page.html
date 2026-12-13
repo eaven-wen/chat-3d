@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用中文改 3D 模型 · 三维返修工作台</title>
+<style>
+  :root{color-scheme:light;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#183c3c;background:#edf3f2;--line:#c8d7d4;--ink:#194d47;--muted:#496661;--paper:#fff;--soft:#eff5f2}
+  *{box-sizing:border-box}body{margin:0}h1,h2,h3,p,figure{margin:0}h1{font-size:1.4rem;letter-spacing:-.025em}h2{font-size:1.14rem}h3{font-size:1rem}
+  .top{background:#fafcfb;border-bottom:1px solid var(--line)}.top-inner,main{max-width:1370px;margin:auto;padding:0 clamp(12px,2vw,28px)}
+  .top-inner,.heading,.actions,.row,.version-actions,.view-tools,.composer,.connection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .top-inner{justify-content:space-between;min-height:61px;padding-block:9px}.connection{font-size:.85rem;color:var(--muted)}
+  main{display:grid;grid-template-columns:minmax(265px,304px) minmax(0,1fr);gap:16px;margin:16px auto 30px;align-items:start}
+  aside,.panel{min-width:0}aside,.panel>div{border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  aside{padding:15px}.panel{display:grid;gap:12px}.panel>div{padding:14px 16px}aside>div+div{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+  button,input,select,textarea{font:inherit;min-width:0}button,select,input:not([type=checkbox]):not([type=range]),textarea{border:1px solid #9bb4ae;border-radius:6px;background:white;color:var(--ink)}
+  button,select{padding:6px 10px;min-height:35px;line-height:1.35;cursor:pointer}input:not([type=checkbox]):not([type=range]),textarea{padding:8px 10px}input,textarea{caret-color:var(--ink)}
+  button:enabled:hover,select:hover{background:#eaf3ef;border-color:#6f938b}button.primary,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+  button.primary:enabled:hover,button[aria-pressed=true]:hover{background:#103f39}button:disabled,input:disabled{opacity:.55;cursor:default}
+  :is(button,input,select,textarea,summary,a):focus-visible{outline:2px solid #1b655c;outline-offset:3px}::selection{background:#b8dcd3;color:#133d37}
+  [hidden]{display:none!important}.muted,small,.hint{font-size:.85rem;color:var(--muted)}p,output,#evidence,#versions,#saved-file{overflow-wrap:anywhere}
+  .heading{justify-content:space-between;margin-bottom:8px}.heading h2{min-width:0;overflow-wrap:anywhere}.heading .hint{margin:0}
+  #local-model>label,#obj-tools>label,.control-title{display:block;font-size:.9rem;font-weight:650;margin-bottom:4px}#model{width:100%}#obj-tools{margin-top:12px}
+  #obj-file{max-width:100%;width:100%;font-size:.85rem}#obj-file::file-selector-button{font:inherit;background:var(--soft);border:0;border-radius:4px;margin-right:7px;padding:4px 7px;cursor:pointer}
+  #obj-tools small{display:block;margin-top:4px}#axis-tools{margin-top:10px}#axis-tools .actions{margin-top:6px}
+  #pick-note,#area{margin:6px 0}#pick-note{font-variant-numeric:tabular-nums;color:#234e48}.small-tools{font-size:.88rem}
+  details{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}summary{cursor:pointer;width:fit-content;color:var(--ink);font-size:.9rem}details[open]>summary{margin-bottom:7px}
+  details label{display:block;margin:6px 0 2px}#pick-radius{width:65%;vertical-align:middle}#radius-readout{font-variant-numeric:tabular-nums}
+  #name-form{display:flex;gap:5px}#part-name{flex:1;width:1px}#lock-list{margin-top:6px}#lock-list button,#pick-clear{font-size:.84rem}
+  #depth-tools{display:block;margin-top:6px;font-size:.85rem}#selection-toggle{white-space:nowrap;font-size:.85rem}#selection-toggle input{accent-color:var(--ink)}
+  #stage{position:relative;isolation:isolate;height:clamp(265px,43vh,510px);border-radius:7px;overflow:hidden;background:#d5e6ef;touch-action:none}
+  #stage canvas{display:block;width:100%;height:100%;touch-action:none}#selection-overlay{position:absolute;inset:0;pointer-events:none}
+  #workspace[data-comparing=true] #stage{height:clamp(225px,33vh,355px)}.view-tools{margin-top:8px}.view-tools .muted{margin-left:auto}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.cards figure{min-width:0}.cards img{display:block;width:100%;border-radius:5px}
+  .cards img.selectable{cursor:pointer}.cards figcaption{margin:3px 0;font-size:.84rem;overflow-wrap:anywhere}.cards button{font-size:.88rem}
+  #plain-check:empty,#versions:empty,#chat-log:empty,#saved-file:empty,#lock-list:empty{display:none}#plain-check{font-size:.9rem;margin-top:6px}
+  #details-measure:has(#evidence:empty){display:none}#evidence{font-size:.9rem;font-variant-numeric:tabular-nums}
+  #chat-log{max-height:154px;overflow:auto;scrollbar-width:thin}#chat-log p{margin:0 0 5px;padding:5px 9px;background:#f3f6f5;border-radius:5px;font-size:.9rem;overflow-wrap:anywhere}
+  #chat-log p[data-speaker="你"]{background:#e6efea;margin-left:22px}#form{margin-top:6px}.composer{flex-wrap:nowrap}.composer input{flex:1;width:1px}.composer button{align-self:stretch;min-width:64px}
+  #request:disabled{background:#f4f6f5}.quick{margin-top:6px}.quick button{font-size:.83rem;min-height:29px;padding:4px 8px}
+  #feedback{display:block;margin:7px 0;font-size:.9rem}#versions{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .version-actions{margin-top:8px}#saved-file{font-size:.85rem;margin-top:7px}#history{list-style:none;padding:0;max-height:160px;overflow:auto;margin:5px 0}
+  #history li{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 0;font-size:.85rem;overflow-wrap:anywhere}#history li button{flex-shrink:0}
+  #studio-tools,#sketch{font-size:.88rem}#extras>details:first-child{margin-top:0;padding-top:0;border-top:0}textarea{display:block;width:100%;min-height:60px;margin:6px 0}
+  #outline{display:block;width:100%;max-width:290px;height:auto;border:1px solid var(--line);margin:8px 0;touch-action:none}
+  [data-linked=true] :is(#local-model,#selection-controls,#conversation-panel,#extras,#adopt,#restore,#history-panel,#undo){display:none}
+  #go-chat{display:none}
+  #history-panel>summary{width:100%}
+  #comparison-label{font-size:.92rem;font-variant-numeric:tabular-nums}
+  #preview-tools{min-height:36px}
+  @media(min-width:761px) and (max-height:1000px){
+    #workspace:not([data-comparing=true]) #stage{height:clamp(230px,calc(100vh - 566px),40vh)}
+    #chat-log{max-height:105px}
+    #chat-log:focus-within{max-height:165px}
+  }
+  @media(max-width:760px){
+    .top-inner{min-height:52px;gap:4px}h1{font-size:1.14rem}main{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    aside,.panel{display:contents}#local-model,#selection-controls,#extras,#linked-help,.panel>div{width:100%;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:0}
+    #linked-help,#local-model{order:0}#model-view{order:1}#selection-controls{order:2}#conversation-panel{order:3}#delivery{order:4}#extras{order:5}
+    #stage{height:clamp(205px,30svh,325px)}#workspace[data-comparing=true] #stage{height:215px}
+    #go-chat:not([hidden]){display:inline-block}
+    #obj-tools{margin-top:7px}.cards button{min-height:32px;padding:4px}.heading{gap:4px}.view-tools .muted{margin-left:0}
+  }
+html:has(meta[name=workbench-mode]) #studio-tools{display:none} html:not(:has(meta[name=workbench-mode])) #project-home{display:none}</style></head><body>
+<header class="top"><div class="top-inner"><div class="row"><a href="../index.html" style="color:#194d47" id="project-home">← 项目介绍</a><h1>用中文改 3D 模型</h1></div>
+<div class="connection" role="status"><span id="mode">本地规则模式</span><button id="reconnect" type="button" hidden>重新连接</button></div></div></header>
+<main id="workspace">
+<aside>
+  <p id="linked-help" class="muted" hidden>此页显示原 Dify 对话中的版本。继续修改请回到那段对话。</p>
+  <div id="local-model">
+    <label for="model">当前模型</label><select id="model"><option value="chair">前后腿重叠的椅子</option><option value="cup">带把手的杯子</option><option value="rock">瓶子里的云</option><option value="tee">三通接头</option></select>
+    <div id="obj-tools"><label for="obj-file">打开自己的 OBJ</label><input type="file" id="obj-file" accept=".obj"><small>三角面或简单平面多边形，最大 12 MiB。</small>
+    <div id="axis-tools" hidden><p>模型哪一面朝上？</p><div class="actions"><button id="turn-axis">换一面朝上</button><button id="flip-axis">上下颠倒</button></div>
+    <details><summary>按坐标轴设置</summary><label for="height-axis">朝上的方向</label><select id="height-axis"><option>+Y</option><option>+Z</option><option>+X</option><option>-Y</option><option>-Z</option><option>-X</option></select></details>
+    <div class="actions"><button class="primary" id="confirm-axis">摆正了，点要改的地方</button><button id="cancel-upload">取消打开</button></div></div></div>
+  </div>
+  <div id="selection-controls">
+    <div id="pick-tools" hidden>
+      <div class="actions"><button id="pick-edit" type="button">点要改的地方</button><button id="pick-lock" type="button">点要保护的地方</button></div>
+      <p id="pick-note" class="muted" aria-live="polite"></p>
+    </div>
+    <p id="area" class="muted"></p>
+    <div class="actions small-tools"><button id="select" aria-pressed="false">重新点选底部范围</button><button id="top-band" hidden>选顶部一圈</button></div>
+    <label id="depth-tools" hidden>框选范围 <select id="depth-mode"><option value="visible">只选看得见的表面</option><option value="through">前后一起选</option></select></label>
+    <details id="pick-settings"><summary>点选范围与保护设置</summary>
+      <label for="pick-kind">每次点选</label><select id="pick-kind"><option value="auto">自动识别</option><option value="component">整个相连部件</option><option value="patch">点击处附近</option></select>
+      <label for="pick-radius">局部半径，占模型最长边</label><input type="range" id="pick-radius" min="2" max="40" value="14"> <span id="radius-readout">14%</span>
+      <div id="name-tools" hidden><label for="part-name">给当前部件起个对话里用的名字</label><form id="name-form"><input id="part-name" maxlength="24" placeholder="例如：壶嘴"><button>记住名称</button></form></div>
+      <div id="lock-list" class="actions"></div><button id="pick-clear" type="button" hidden>清除全部保护</button>
+    </details>
+  </div>
+  <div id="extras">
+    <details id="studio-tools"><summary>用 Dify 工作室试这句话</summary>
+      <p>手动调试时，把选区和原话复制到自己的 Dify 工作室预览里，再把回复带回本页。日常使用直接在右侧发送即可。</p>
+      <div class="actions"><button type="button" id="copy-packet">复制请求</button><button type="button" id="paste-reply">粘贴并应用回复</button></div>
+      <details id="manual-transfer"><summary>手动复制和粘贴</summary><button id="make-packet">生成工作室请求</button><textarea id="packet" aria-label="给 Dify 的请求" readonly></textarea><textarea id="cloud-reply" aria-label="从 Dify 带回的回复" placeholder="粘贴含 BRIDGE14 的回复"></textarea><button id="use-reply">应用 Dify 回复</button></details>
+    </details>
+    <details id="sketch"><summary>画目标轮廓</summary><p>在参考线内侧画一小段目标边缘，试算要收多少。</p><canvas id="outline" width="280" height="85" aria-label="在参考线内侧画目标轮廓"></canvas><button id="fit">拟合并检查</button> <button id="clear">清除线条</button></details>
+  </div>
+</aside>
+<section class="panel" aria-label="三维预览和编辑">
+  <div id="model-view"><div class="heading"><h2 id="model-title">模型预览</h2><span class="hint" id="view-hint">拖动旋转，滚轮缩放</span></div>
+    <div id="stage"></div>
+    <div class="view-tools"><button id="focus">放大选区</button><button id="whole">看整个模型</button><button id="round-origin" type="button" hidden>看本轮起点</button><button id="before-after" type="button" disabled>看修改前</button><button id="go-chat" type="button" hidden>去聊天</button><label id="selection-toggle" hidden><input id="selection-visible" type="checkbox" checked> 显示选区</label></div>
+    <div class="view-tools" id="preview-tools" hidden><button id="adopt" class="primary" disabled>采用当前预览</button><span id="comparison-label" role="status"></span></div>
+    <div id="cards" class="cards" hidden></div><p id="plain-check" aria-live="polite"></p><details id="details-measure"><summary>查看实测尺寸</summary><div id="evidence"></div></details>
+  </div>
+  <div id="conversation-panel"><div class="heading"><h2><label for="request">想怎么改？</label></h2><span class="hint">先试“这里收窄 5%”，再说“刚才的改动减半”</span></div>
+    <div id="chat-log" role="log" aria-live="polite"></div><form id="form"><div class="composer"><input id="request" placeholder="这里只收窄一点，高度不变" maxlength="450"><button class="primary" id="send">发送</button></div></form>
+    <div class="actions quick"><button id="example">试试“这里再尖一点”</button><button id="half">上次改动减半</button></div>
+  </div>
+  <div id="delivery"><p id="versions"></p><output id="feedback" aria-live="polite">正在读取模型…</output>
+    <div class="version-actions"><button id="undo" disabled>撤销上一步</button><button id="restore" disabled>回到已采用版</button><button id="export" disabled>导出 OBJ</button><button id="save-local" hidden disabled>保存采用版到本机</button></div>
+    <p id="saved-file" role="status"></p>
+    <div id="file-tools" class="actions quick" hidden><button id="bundle" disabled>下载 OBJ 和测量 ZIP</button><button id="report" disabled>下载测量 JSON</button></div>
+    <p id="file-reminder" class="hint" hidden>上传模型的历史保存在当前页。关闭前，请导出要留存的版本。</p>
+    <details id="history-panel"><summary>已采用的版本</summary><p id="save-status" class="muted"></p><p id="history-empty" class="muted">采用预览后，可以在这里找回它。</p><ul id="history"></ul></details>
+  </div>
+</section></main>
+<!--BOOT--></body></html>

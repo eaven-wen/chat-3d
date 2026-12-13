@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+:root{--paper:#f7f7ef;--ink:#152f31;--line:#b6c7bf;--accent:#154f49;color:var(--ink);background:var(--paper);font:17px/1.75 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body,h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(88%,1280px);margin:auto}
+header,footer,nav,.actions,.meta,#controls{display:flex;align-items:center;justify-content:space-between;gap:1.6rem}
+header{padding:26px 0}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em}a:hover{opacity:.73}
+nav a,.brand,.primary,footer a{text-decoration:none}
+.brand{font-weight:740;font-size:21px;letter-spacing:-.04em}.brand span{margin:0 7px;color:#678e82}
+nav,footer,.meta{font-size:15px}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(36px,6vh,88px) 0 84px}
+h1{font-size:clamp(48px,5.35vw,85px);letter-spacing:-.065em;line-height:1.2;margin-right:-1em;position:relative;z-index:1;pointer-events:none}
+.intro p{max-width:min(92%,420px);font-size:clamp(17px,1.4vw,21px);margin:26px 0 34px}
+.actions{justify-content:flex-start;font-size:16px;flex-wrap:wrap}
+.primary{background:var(--accent);color:white;padding:14px 24px;border-radius:45px;font-weight:650}.primary span{padding-left:10px}
+small{display:block;margin-top:24px;color:#47625e;font-size:14px}
+.scene{position:relative;aspect-ratio:1.34;display:grid;place-items:center}
+.disc{position:absolute;height:103%;aspect-ratio:1;border-radius:50%;background:#dcebe5}
+canvas{position:absolute;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline:none}canvas:active{cursor:grabbing}
+img,video{display:block;width:100%}#fallback{z-index:1}
+figcaption{text-align:center;margin-top:22px}
+#controls{justify-content:center;gap:6px}
+[hidden]{display:none!important}
+button{color:var(--ink);background:transparent;font:inherit;font-size:14px;cursor:pointer;border-radius:24px;padding:8px 16px;border:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#readout{margin-top:10px;font-size:14px;color:#405956;font-variant-numeric:tabular-nums}
+.film{padding:84px 0 64px;background:#143b39;color:var(--paper)}
+.pair,article{display:grid;grid-template-columns:42% 51%;align-items:center;justify-content:space-between}
+h2{font-size:clamp(32px,3.4vw,55px);line-height:1.3;letter-spacing:-.055em}
+.pair{margin-bottom:42px}.pair p{max-width:530px}
+video{aspect-ratio:16/9;background:#101e1c;object-fit:contain}
+.meta{margin:16px 0 30px}
+details{border-top:1px solid #92aaa8;padding:20px 0}
+summary{font-weight:600;cursor:pointer}details p{max-width:800px;margin:20px 0}details img{margin:18px auto;max-width:880px}
+.tests{padding:92px 0 54px}.tests h2{margin-bottom:44px}
+article{border-top:1px solid var(--line);padding:60px 0}
+h3{font-size:clamp(23px,2vw,33px);letter-spacing:-.04em;line-height:1.5}
+article p{margin:16px 0;color:#37534f}article a{font-size:15px}article img+img{margin-top:16px}
+table{border-collapse:collapse;width:min(740px,100%);text-align:right;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:10px 0}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;flex-wrap:wrap}
+@media(max-width:850px){
+ .wrap{width:90%}header{padding:18px 0}nav,header{gap:14px}.brand{font-size:17px}.brand span{margin:0 2px}
+ .hero,.pair,article{grid-template-columns:1fr;gap:25px}.hero{padding:30px 0 42px;gap:32px}
+ h1{font-size:clamp(42px,9vw,65px);margin:0}.intro p{margin:15px 0 20px;max-width:530px}
+ .actions{gap:20px;font-size:15px}.primary{padding:12px 18px}small{margin-top:15px;font-size:13px}
+ .sample{width:min(100%,495px);margin:auto}.meta,nav,footer{font-size:13px}
+ .film,.tests{padding:44px 0}.pair{margin-bottom:20px}article{padding:32px 0}body{font-size:16px}
+ .meta{gap:5px;flex-wrap:wrap}button{padding:7px 11px;font-size:13px}#readout{font-size:13px}
+ footer{gap:10px}footer strong{width:100%}
+}
+@media(max-width:400px){nav{gap:10px}.brand{font-size:15px}nav a:nth-child(2){display:none}.actions{gap:14px}#controls{gap:3px}button{padding:7px 9px}}

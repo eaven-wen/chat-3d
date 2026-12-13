@@ -1,0 +1,25 @@
+﻿在网页里用中文修改三维模型
+
+1　先体验网页
+将整个 ZIP 解压。双击 ../editor/index.html，可以在本地导入 OBJ、点选部件、试改和导出。可用包内的“四脚凳.obj”练习。橙色表示要改，蓝色表示保护。静态入口使用网页的规则，独立运行。
+
+2　复算报告中的茶壶
+安装 Python 3.9 或更新版本后，在解压目录运行 python verify_example.py。脚本先核对录像中 V1、V2 的同一会话、候选编号及测量记录，再从两份 OBJ 读取坐标，复算宽度和位移，逐字节比较拒绝 99% 请求前后的 V2。basis 表示选区参考网格，本轮宽度和起点见 editMeasurement，采用 OBJ 原始坐标单位。杯口子目录另外保存了表 3 的导出文件，脚本自动检查试改期间导出、越界后导出和找回旧版的结果。
+
+3　接入自己的 Dify
+课堂录像使用本机 Dify Chatflow。需准备 Node.js（开发时用 24）、可用的 Dify 实例，以及支持 OpenAI 兼容聊天和本工作流语法约束的 llama.cpp 推理服务。工作流当前选用 Qwen2.5-1.5B-Instruct。模型权重和容器镜像另外安装。
+在 Dify 导入“本机点选返修.yml”。在画布上确认两处 Qwen 请求节点的 URL 指向 Dify 容器可以访问的推理服务，及服务中的模型别名。默认地址 http://cloud-rock-inference:8080/v1/chat/completions，别名 cloud-rock-local。完成配置后发布 Chatflow，并为该应用生成自己的 API 密钥。
+在 Windows PowerShell 打开解压目录，设置以下环境变量。第一行改成自己的 Dify API 地址，第二行使用自己的密钥。
+
+$env:DIFY_API_BASE='http://127.0.0.1:31822/v1'
+$env:DIFY_API_KEY='替换为自己的应用密钥'
+$env:WORKBENCH_PORT='31826'
+$env:BUILD_SERVER='1'
+node prepare.mjs
+node server.mjs
+
+然后打开 http://127.0.0.1:31826/ 。先确认页顶显示已连接，再导入模型。网页将用户原话、选区和当前版本发给服务端；收到意图后，网页生成形状，再将测量送回同一个 Dify 对话。OBJ 留在浏览器中。已有运行环境的课堂电脑可以直接使用原项目的启动方式。
+
+4　看哪几个文件
+本机点选返修.yml 是提交版 Chatflow，可直接导入。“快速返修.yml”配合规则回归使用。page.html 和 app.mjs 提供界面，obj-import.mjs、picking.mjs、visible.mjs 负责导入和选择，engine.mjs、workspace.mjs 和 mesh-review.mjs 处理变形、版本和测量，server.mjs 和 bridge.mjs 对接 Dify。legacy 保存原山石场景和 Three.js，Three.js 的许可随源码附上。
+修改网页源码后运行 node prepare.mjs，重新生成网页（公开版位于 ../editor/）。运行 node check-fast-route.mjs 检查明确指令，运行 node check-dify-mesh-review.mjs 检查模型判断和实测回执的代码分支。这两项是固定输入回放。真实 Dify 的使用过程见演示视频。
