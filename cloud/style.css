@@ -1,0 +1,56 @@
+:root{font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#425a59;background:#c9dded;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #557c73;outline-offset:5px}main{height:100svh;min-height:650px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 62% 37%,#e2edf8 0%,#c9dded 50%,#b2cbe0 100%)}header{position:absolute;left:4.5%;right:4.5%;top:35px;z-index:3;display:flex;justify-content:space-between;align-items:center}.wordmark{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;font-size:20px;letter-spacing:3px}.wordmark small{display:block;font:8px/1.2 ui-sans-serif,sans-serif;letter-spacing:2.4px;margin-top:8px;color:#7b8f8e}.seal{width:33px;height:37px;border:1px solid #6d8780;border-radius:12px 3px 11px 3px;display:grid;place-items:center;font-size:19px;letter-spacing:0}.edition{font-size:11px;letter-spacing:2px;color:#738986;display:flex;align-items:center;gap:12px}.edition i{display:block;width:23px;height:1px;background:#9aaca6}.intro{position:absolute;top:28%;left:8%;z-index:2;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:3px;color:#7a918b}h1{font:400 clamp(35px,4.2vw,65px)/1.5 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:6px;color:#3d5650;margin:23px 0 20px}p{font-size:12px;line-height:2.2;letter-spacing:1.4px;color:#708581;margin:0}#stage{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}#loading{position:absolute;top:49%;left:56%;font-size:12px;color:#658278;letter-spacing:2px;display:flex;gap:12px;align-items:center;pointer-events:none}.loading-dot{width:5px;height:5px;background:#718f7d;border-radius:100%;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.3}}#error{position:absolute;left:37%;right:12%;top:42%;padding:25px;background:#f7f8f0e8;border:1px solid #b3c8c0;border-radius:8px;font-size:13px;line-height:2}#error button{display:block;background:none;border:0;border-bottom:1px solid;margin-top:10px}.scene-caption{position:absolute;right:8%;bottom:175px;display:flex;align-items:flex-start;gap:13px;pointer-events:none;font-family:SimSun,serif;font-size:12px;letter-spacing:2px;color:#647d75}.scene-caption small{display:block;font:9px/1.5 ui-sans-serif,sans-serif;letter-spacing:2px;color:#94a39b;margin-top:8px}.hairline{width:32px;height:1px;background:#879d93;margin-top:6px}.controls{position:absolute;left:50%;bottom:83px;transform:translateX(-50%);display:flex;align-items:center;gap:21px;padding:12px 20px;background:#f7f9f1ca;border:1px solid #fff9;border-radius:100px;box-shadow:0 6px 30px #66827d0b;backdrop-filter:blur(18px);z-index:3;white-space:nowrap}.controls button{display:flex;align-items:center;gap:7px;border:0;background:none;padding:7px 5px;font-size:11px;letter-spacing:1px}.controls svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}.control-group{display:flex;align-items:center;gap:12px}.control-label{font-size:10px;letter-spacing:2px;color:#8a9a91}.segmented{display:flex;background:#e3ece5;border-radius:30px;padding:3px}.segmented button{padding:7px 14px;border-radius:30px;color:#8d9c95}.segmented button.selected{background:#fffef5;color:#456552;box-shadow:0 1px 6px #83998b12}.divider{height:20px;width:1px;background:#d5e0d6}#rotate[aria-pressed=true]{color:#2e7965}footer{position:absolute;bottom:27px;left:4.5%;right:4.5%;display:flex;align-items:center;justify-content:space-between;z-index:3;font-size:10px;letter-spacing:1px;color:#7c9491}footer b{font-weight:normal;margin:0 12px;color:#a6b6af}footer button{font-size:10px;letter-spacing:1px;border:0;background:none;padding:5px 0}footer button span{margin-left:10px}#note{position:absolute;z-index:5;right:4.5%;bottom:70px;width:355px;padding:34px;background:#f9f9efed;backdrop-filter:blur(20px);border:1px solid #fff;border-radius:6px;box-shadow:0 10px 60px #45675618}#note h2{font:400 20px/1.8 SimSun,serif;margin:17px 0}#note p{font-size:11px;letter-spacing:.6px;margin-top:13px}#close-note{position:absolute;right:13px;top:9px;background:none;border:0;font-size:22px;color:#8b9a92}[hidden]{display:none!important}@media(max-width:760px){main{min-height:650px}header{top:24px;left:7%;right:7%}.wordmark{font-size:17px;gap:10px}.wordmark small{font-size:7px}.edition{font-size:9px;letter-spacing:1px;gap:6px}.edition i{width:12px}.intro{left:8%;top:17%;}.eyebrow{font-size:9px;letter-spacing:2px}h1{font-size:33px;line-height:1.4;margin:12px 0 10px;letter-spacing:4px}.intro p{font-size:10px;line-height:1.9;letter-spacing:1px}.scene-caption{display:none}.controls{bottom:76px;gap:11px;padding:10px 13px;width:max-content;max-width:95%}.controls button{font-size:10px;letter-spacing:0;gap:5px}.control-group{gap:8px}.control-label{display:none}.segmented button{padding:7px 11px}.controls svg{width:14px;height:14px}footer{left:7%;right:7%;bottom:24px;font-size:8px}footer b{margin:0 5px}footer button{font-size:8px}#note{left:7%;right:7%;width:auto;bottom:136px}#loading{left:40%;top:55%}}
+
+@media(min-width:761px){#stage{left:25%}}
+@media(max-width:760px){#stage{top:31%;bottom:14%}}
+
+@media(min-width:761px){.scene-caption{left:8%;right:auto;bottom:185px}}
+
+.viewpoints{position:absolute;z-index:3;bottom:157px;left:63%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:1px}.viewpoints span{margin-right:8px;color:#678290}.viewpoints button{border:1px solid transparent;border-radius:20px;background:#eff7fc55;padding:7px 12px;font-size:10px;color:#55757c}.viewpoints button[aria-pressed=true]{background:#f9fcf6bb;border-color:#fff9;color:#45635e}@media(max-width:760px){.viewpoints{left:50%;bottom:143px;gap:3px}.viewpoints span{font-size:9px;margin-right:3px}.viewpoints button{padding:6px 9px;font-size:9px}}
+
+@media(min-width:761px){.viewpoints{left:8%;bottom:132px;transform:none}}
+/* Environment review keeps the island central and camera presets within reach. */
+@media(min-width:761px){.viewpoints{max-width:290px;flex-wrap:wrap;bottom:125px;gap:5px}.viewpoints span{width:100%;margin-bottom:5px}.viewpoints button{padding:6px 9px}.scene-caption{bottom:255px}.controls{left:62%;bottom:72px;gap:15px}.intro{top:24%}#stage{left:24%;bottom:35px}}
+@media(max-width:760px){.intro{top:13%}h1{font-size:27px;margin:9px 0}.intro p{display:none}#stage{top:25%;bottom:20%}.viewpoints{bottom:129px;max-width:96%;width:340px;flex-wrap:wrap;justify-content:center}.viewpoints span{display:none}.viewpoints button{font-size:9px;padding:5px 7px}.controls{bottom:68px;gap:7px;padding:8px 10px}.controls button{font-size:9px}.controls .divider{display:none}.controls svg{display:none}footer{bottom:20px}.scene-caption{display:none}}
+
+/* Keep the expanded view selector clear of the quiet scene caption. */
+@media(min-width:761px){.scene-caption{bottom:325px}.viewpoints{max-width:305px}}
+
+.cloud-controls{position:absolute;z-index:3;left:62%;bottom:137px;transform:translateX(-50%);display:flex;align-items:center;gap:15px;padding:6px 18px;border-radius:30px;background:#f4f8f0d6;border:1px solid #fff8;backdrop-filter:blur(12px)}
+.cloud-controls button{border:0;background:none;font-size:11px;letter-spacing:1px;padding:9px 4px;color:#45665e}.cloud-controls span{color:#a6b8b0}.cloud-controls button:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){.cloud-controls{left:50%;bottom:121px;padding:3px 15px;gap:12px}.cloud-controls button{font-size:10px;min-height:34px}.viewpoints{bottom:174px;flex-wrap:nowrap;justify-content:flex-start;width:calc(100% - 32px);max-width:430px;overflow-x:auto;padding:4px 0}.viewpoints button{flex:0 0 auto;min-height:32px}#stage{bottom:205px}}
+
+/* v29: restrained cobalt sky, warm stars, all behind the actual 3D canvas. */
+main{--night:0;isolation:isolate}
+.night-backdrop{position:absolute;inset:0;background:linear-gradient(165deg,#091b49 0%,#153c79 48%,#28637f 100%);opacity:var(--night);pointer-events:none;z-index:0}
+.celestial{position:absolute;inset:0;opacity:var(--night);pointer-events:none;z-index:0}
+.dipper{position:absolute;left:36%;top:13%;width:180px;height:105px;filter:drop-shadow(0 0 4px #e7d59e66)}
+.moon{position:absolute;right:9%;top:15%;width:40px;height:47px;filter:drop-shadow(0 0 8px #e7d59e33)}
+.quiet-stars{position:absolute;inset:0;width:100%;height:100%}
+.time-controls{position:absolute;right:4.5%;top:90px;display:flex;gap:3px;padding:4px;border:1px solid #d9e6ee66;background:#e6eff033;border-radius:30px;z-index:4;backdrop-filter:blur(12px)}
+.time-controls button{background:none;border:0;border-radius:20px;padding:9px 16px;font-size:11px;letter-spacing:2px;color:inherit}
+.time-controls button[aria-pressed=true]{background:#eff4eddd;color:#38515e}
+main h1,main .wordmark,main .intro p,main .eyebrow,main footer,main .edition,main .wordmark small,main .scene-caption,main .scene-caption small{color:inherit}
+main .intro p,main .eyebrow,main footer,main .edition,main .wordmark small,main .scene-caption{opacity:.78}
+main .controls,main .cloud-controls,main #note{color:#425a59}
+main #note p,main #note .eyebrow{color:#708581}
+@media(max-width:760px){.time-controls{right:7%;top:88px}.time-controls button{padding:9px 12px;font-size:10px}.dipper{left:42%;top:23%;width:122px;height:72px}.moon{right:9%;top:32%;width:28px;height:34px}}
+/* Keep all seven stars in the upper-left clearing and the moon clear of the drifting cloud. */
+@media(min-width:761px){.dipper{left:25%;top:9%;width:170px;height:100px}.moon{right:7%;top:24%}}
+.viewpoints button{background:#e7eff0d9;color:#405b65}.viewpoints span{color:inherit}.viewpoints button[aria-pressed=true]{background:#fffef2;color:#334e55}
+
+/* Keep the rock tip visible above the cloud controls. */
+@media(min-width:761px){
+ #stage{bottom:165px}
+ .intro{top:18%}
+}
+@media(min-width:761px) and (max-height:830px){.scene-caption{display:none}.intro{top:20%}}
+@media(min-width:761px) and (max-width:1060px){
+ .intro,.viewpoints{left:4%}
+ .scene-caption{display:none}
+ .intro h1{font-size:38px}
+ .intro p{font-size:10px}
+ .viewpoints{max-width:205px;bottom:62px}
+ #stage{left:25%}
+ .controls{left:65%;gap:8px;padding:10px 12px}
+}
+@media(max-width:760px){#stage{bottom:215px}}

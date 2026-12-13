@@ -29,6 +29,10 @@ GitHub Pages 提供浏览器本地计算和常用中文指令。打开的 OBJ �
 
 ## 从一座悬山开始
 
+[直接体验《瓶子里的云 · 黄山云境》](https://eaven-wen.github.io/chat-3d/cloud/) · [在项目页中观看](https://eaven-wen.github.io/chat-3d/#cloud)
+
+拖动山体、切换昼夜，或在“石台特写”视角切换“有云”和“空瓶”。原作保留 18 个视角。想修改山底，可以从原作进入三维工作台。
+
 ![瓶子里的云与岩尖](media/cloud.png)
 
 《瓶子里的云》里，山底“再尖一点”既可以是向下延伸，也可以是向内收窄。先让人比较两种实际轮廓。如果明确提出锁定高度，直接试收窄。[进入悬山示例](https://eaven-wen.github.io/chat-3d/editor/?model=rock)

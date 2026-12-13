@@ -48,4 +48,12 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;flex-wrap:wrap}
  .meta{gap:5px;flex-wrap:wrap}button{padding:7px 11px;font-size:13px}#readout{font-size:13px}
  footer{gap:10px}footer strong{width:100%}
 }
-@media(max-width:400px){nav{gap:10px}.brand{font-size:15px}nav a:nth-child(2){display:none}.actions{gap:14px}#controls{gap:3px}button{padding:7px 9px}}
+.cloud{padding:36px 0 80px}
+.cloud-head,.cloud-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cloud-head a,.cloud-foot a{font-size:16px}
+.cloud>p{margin:14px 0 24px}
+.cloud iframe{display:block;width:100%;height:clamp(720px,86vh,920px);border:0;background:#dce9ec}
+.cloud-foot{margin-top:24px}.cloud-foot p{max-width:570px}
+@media(max-width:760px){.cloud{padding:28px 0 48px}.cloud iframe{height:clamp(640px,86svh,800px)}.cloud-head a{font-size:14px}.cloud-head{gap:6px}nav a[href="#tests"]{display:none}}
+@media(max-width:430px){nav{gap:10px}.brand{font-size:15px}.actions{gap:14px}#controls{gap:3px}button{padding:7px 9px}}
+@media(max-width:360px){nav a[href="#demo"]{display:none}}
