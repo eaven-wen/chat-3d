@@ -107,26 +107,30 @@ let currentView='scene',rocksOnly=false,mossReview=false;
 function setView(view){
  currentView=view;setRotate(false);camera.zoom=1;
  if(['moss','mosslayout'].includes(view))mossReview=true;else if(!['wside','wback','top','bottom'].includes(view))mossReview=false;
- if(view==='rocks'||view==='path')rocksOnly=true;else if(view==='scene'||['pine','pineback','pineside','pinetop','pineleaf','detail','front','side','back','moss','mosslayout'].includes(view))rocksOnly=false;
+ if(view==='rocks'||view==='path')rocksOnly=true;else if(view==='scene'||['pine','pineback','pineside','pinetop','pineleaf','detail','jar','front','side','back','moss','mosslayout'].includes(view))rocksOnly=false;
  const whole=['scene','rocks','path','wside','wback','top','bottom','moss','mosslayout'].includes(view),detail=view==='detail',pineView=['pine','pineback','pineside','pinetop','pineleaf'].includes(view);
  landscape.group.visible=whole||pineView;
  for(const o of landscape.group.children)o.visible=rocksOnly?o===landscape.rocks:pineView?(o===pineTree||o===pineStudyRocks||o===landscape.moss):o!==pineStudyRocks;
  for(const patch of landscape.moss.children)patch.visible=!pineView||patch.userData.mossPlacement.rock.startsWith('pine-');
  if(!pineView&&!rocksOnly){landscape.belt.visible=environmentClouds&&!mossReview;landscape.floating.visible=environmentClouds&&!mossReview;}
- for(const o of root.children)o.visible=(pineView||rocksOnly)?false:(whole||detail)?o!==standingChild&&o!==rock&&o!==shadow:o===standingChild;
+ for(const o of root.children)o.visible=view==='jar'?o===jar:(pineView||rocksOnly)?false:(whole||detail)?o!==standingChild&&o!==rock&&o!==shadow:o===standingChild;
  root.updateMatrixWorld(true);
  if(whole){controls.target.set(0,2.85,0);const positions={moss:[1,7.8,8],mosslayout:[4,12.8,24],scene:[4.0,12.8,24],rocks:[4.0,12.8,24],path:[4.5,8.0,12],wside:[-24,12.8,.6],wback:[.6,12.8,-24],top:[7,21,14],bottom:[.5,-15,20]};camera.position.set(...positions[view]);if(view==='path')controls.target.set(.10,1.5,1.5);if(view==='moss')controls.target.set(-1.65,4.65,1.38);}
  else if(pineView){const target=landscape.group.localToWorld(new T.Vector3(...(view==='pineleaf'?[-2.95,6.45,1.1]:[-2.15,6.12,1.05])));controls.target.copy(target);camera.position.copy(target).add(new T.Vector3(...(view==='pineback'?[0,1,-10]:view==='pineside'?[-10,1.2,2]:view==='pinetop'?[0,14,.6]:view==='pineleaf'?[1,1.3,6]:[.8,1.6,10])));}
+ else if(view==='jar'){
+  controls.target.copy(jar.localToWorld(new T.Vector3(0,.33,0)));
+  camera.position.copy(controls.target).add(new T.Vector3(0,1.5,8).multiplyScalar(landscape.characterScale));
+ }
  else if(detail){const target=root.localToWorld(new T.Vector3(.35,1.27,.18));controls.target.copy(target);camera.position.copy(target).add(new T.Vector3(3.95,1.78,8.52).multiplyScalar(landscape.characterScale));}
  else{const target=child.localToWorld(new T.Vector3(0,1.38,0)),offset=view==='front'?new T.Vector3(0,.55,8):view==='side'?new T.Vector3(-8,.55,.7):new T.Vector3(0,.55,-8);offset.applyAxisAngle(new T.Vector3(0,1,0),child.rotation.y).multiplyScalar(landscape.characterScale);controls.target.copy(target);camera.position.copy(target).add(offset);}
- const lightAngle=(whole||detail||pineView)?0:child.rotation.y+(view==='front'?0:view==='side'?-Math.PI/2:Math.PI);
+ const lightAngle=(whole||detail||view==='jar'||pineView)?0:child.rotation.y+(view==='front'?0:view==='side'?-Math.PI/2:Math.PI);
  sun.position.set(-8,17,12).applyAxisAngle(new T.Vector3(0,1,0),lightAngle);fill.position.set(9,8,-8).applyAxisAngle(new T.Vector3(0,1,0),lightAngle);
  for(const b of document.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
  stage.dataset.view=view;syncCloudControls();controls.update();resize();dirty=true;
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>setView(b.dataset.view);
 const canvas=renderer.domElement;canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home'].includes(e.key)){e.preventDefault();if(e.key==='Home')controls.reset();else if(e.key==='+'||e.key==='-'){camera.zoom=T.MathUtils.clamp(camera.zoom*(e.key==='+'?1.1:.9),.72,2.3);camera.updateProjectionMatrix();}else {const off=camera.position.clone().sub(controls.target),s=new T.Spherical().setFromVector3(off);s.theta+=e.key==='ArrowLeft'?.15:e.key==='ArrowRight'?-.15:0;s.phi=T.MathUtils.clamp(s.phi+(e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0),.38,Math.PI*.56);camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(s));controls.update();}}});
-function resize(){dirty=true;const w=stage.clientWidth,h=stage.clientHeight,aspect=w/h;const frustum=currentView==='moss'?Math.max(2.85,3.1/aspect):currentView==='pineleaf'?1.60:['pine','pineback','pineside','pinetop'].includes(currentView)?Math.max(6.8,7.4/aspect):currentView==='path'?5.4:['scene','rocks','wside','wback','top','bottom','mosslayout'].includes(currentView)?Math.max(14.4,12.6/aspect):(currentView==='detail'?Math.max(4.9,5.0/aspect):Math.max(4.15,2.8/aspect))*landscape.characterScale;camera.left=-frustum*aspect/2;camera.right=frustum*aspect/2;camera.top=frustum/2;camera.bottom=-frustum/2;camera.updateProjectionMatrix();renderer.setSize(w,h);}
+function resize(){dirty=true;const w=stage.clientWidth,h=stage.clientHeight,aspect=w/h;const frustum=currentView==='jar'?Math.max(1.08,1.06/aspect)*landscape.characterScale:currentView==='moss'?Math.max(2.85,3.1/aspect):currentView==='pineleaf'?1.60:['pine','pineback','pineside','pinetop'].includes(currentView)?Math.max(6.8,7.4/aspect):currentView==='path'?5.4:['scene','rocks','wside','wback','top','bottom','mosslayout'].includes(currentView)?Math.max(14.4,12.6/aspect):(currentView==='detail'?Math.max(4.9,5.0/aspect):Math.max(4.15,2.8/aspect))*landscape.characterScale;camera.left=-frustum*aspect/2;camera.right=frustum*aspect/2;camera.top=frustum/2;camera.bottom=-frustum/2;camera.updateProjectionMatrix();renderer.setSize(w,h);}
 new ResizeObserver(resize).observe(stage);resize();
 const clock=new T.Clock();
 function frame(){const elapsed=clock.getDelta(),dt=Math.min(elapsed,.12),changed=controls.update(dt),cloudChanged=cloudAnimationVisible()&&cloudMotion.update(elapsed),environmentChanged=environment.update(elapsed);if(dirty||changed||cloudChanged||environmentChanged){renderWorld();canvas.dataset.night=environment.getState().night.toFixed(4);canvas.dataset.cloudTime=cloudMotion.getState().elapsed.toFixed(3);canvas.dataset.cloudSpread=cloudMotion.getState().spread.toFixed(3);canvas.dataset.zoom=camera.zoom.toFixed(3);canvas.dataset.azimuth=controls.getAzimuthalAngle().toFixed(3);dirty=false;loading.hidden=true;}}
