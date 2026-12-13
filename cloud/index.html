@@ -24,8 +24,13 @@
   <nav class="viewpoints" aria-label="模型视角"><span>山间</span><button data-view="scene" aria-pressed="true">全景</button><button data-view="detail" aria-pressed="false">石台特写</button><button data-view="moss" aria-pressed="false">苔藓近景</button><button data-view="mosslayout" aria-pressed="false">苔藓分布</button><button data-view="rocks" aria-pressed="false">山石全貌</button><button data-view="path" aria-pressed="false">山间小径</button><button data-view="wside" aria-pressed="false">左侧</button><button data-view="wback" aria-pressed="false">山背</button><button data-view="top" aria-pressed="false">俯视</button><button data-view="bottom" aria-pressed="false">仰视</button><button data-view="pine" aria-pressed="false">松树特写</button><button data-view="pineside" aria-pressed="false">松树侧面</button><button data-view="pinetop" aria-pressed="false">松树俯视</button><button data-view="pineback" aria-pressed="false">松树背面</button><button data-view="pineleaf" aria-pressed="false">叶簇细节</button><button data-view="front" aria-pressed="false">小人正面</button><button data-view="side" aria-pressed="false">小人侧面</button><button data-view="back" aria-pressed="false">小人背面</button></nav>
   <div class="cloud-controls" role="group" aria-label="云的聚散与运动"><button id="cloud-spread" aria-pressed="false">让云舒展</button><span aria-hidden="true">·</span><button id="cloud-pause" aria-pressed="false">暂停云动</button></div>
   <aside class="controls" aria-label="场景控制"><div class="control-group"><span class="control-label">瓶中</span><div class="segmented" role="group" aria-label="瓶内云状态"><button id="full" class="selected" aria-pressed="true">有云</button><button id="empty" aria-pressed="false">空瓶</button></div></div><span class="divider"></span><button id="clouds" aria-pressed="true">隐藏山间云</button><button id="rotate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg><span>缓缓转动</span></button><button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7M7 9v11h10V9M10 20v-6h4v6"/></svg><span>初始视角</span></button></aside>
-  <footer><span>拖动转一转 <b>·</b> 滚轮靠近 <b>·</b> 双指缩放</span><button id="about" aria-expanded="false" aria-controls="note">关于这片小天地 <span>＋</span></button></footer>
-  <div id="note" hidden><button id="close-note" aria-label="关闭说明">×</button><span class="eyebrow">瓶子里的云 / 01</span><h2>小时候，总想摸到一朵云。</h2><p>听说黄山有松、有石，还有漫过山顶的云。那时想，若是站得足够高，能不能伸出手，把云团一团，装进玻璃罐，带回家？</p><p>绕着这座小小的黄山看看：松树伸向云间，石峰之间藏着一条小径。那里留着一块安静的石面，等待一枚属于你的记号。</p></div>
+  <footer><span>拖动转一转 <b>·</b> 滚轮靠近 <b>·</b> 双指缩放</span><button id="about" aria-expanded="false" aria-controls="note">关于灵感 <span>＋</span></button></footer>
+  <div id="note" hidden>
+    <button id="close-note" aria-label="关闭关于灵感">×</button>
+    <h2>关于灵感</h2>
+    <p>小学学《黄山奇石》时，我就在想：如果站得够高、云贴得够近，是不是能伸手摘下一小团湿润蓬松的云，塞进玻璃瓶里，木塞封口，抱下山，放回自己的书房？</p>
+    <p>于是做了这个小模型。你可以转一转山峰，把云收进瓶子里看看。整体色彩取自《千里江山图》。</p>
+  </div>
 </main>
 <script type="module" src="./main.js"></script>
 </body>

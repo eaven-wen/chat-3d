@@ -77,3 +77,8 @@ main .intro p{display:block;white-space:nowrap;font-size:clamp(11px,1vw,15px);le
  #stage{top:max(27%,185px)}
  .time-controls{right:5%}
 }
+main #note{max-height:calc(100% - 156px);overflow:auto}
+main #note h2{margin:0 0 14px}
+main #note p{color:#425a59;font-size:13px;line-height:1.95}
+#about{font-size:12px;padding:8px 0}
+@media(max-width:760px){main #note{padding:24px}#about{font-size:11px}}
