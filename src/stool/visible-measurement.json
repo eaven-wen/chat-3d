@@ -1,0 +1,60 @@
+{
+  "model": "四脚凳.obj",
+  "target": "导入网格",
+  "version": 1,
+  "settings": {
+    "length": 0,
+    "width": 7.0710678154136986
+  },
+  "basis": "选区对应的原始网格",
+  "coordinateSpace": "归一化编辑坐标。轴映射与还原比例见 selection",
+  "selection": {
+    "low": -0.5,
+    "high": -0.13963963963963966,
+    "heightAxis": "+Y",
+    "widthAxis": "X",
+    "objUnitsPerEditUnit": 2.22,
+    "affected": [
+      46,
+      47,
+      50,
+      51,
+      54,
+      55,
+      58,
+      59
+    ],
+    "evaluated": [
+      46,
+      47,
+      50,
+      51,
+      54,
+      55
+    ]
+  },
+  "candidateId": "visible-P3",
+  "measurements": {
+    "changed": 8,
+    "outside": 0,
+    "heightBefore": 1,
+    "heightAfter": 1,
+    "tipDown": 0,
+    "localTipDown": 0,
+    "sectionBefore": 0.12612612612612611,
+    "sectionAfter": 0.1229729729713907,
+    "maxY": 0,
+    "maxXZ": 0.004459231955666276,
+    "inward": 0.004459231955666276
+  },
+  "widthRequest": {
+    "origin": {
+      "length": 0,
+      "width": 0
+    },
+    "requestedReductionPercent": 2.5,
+    "sectionBefore": 0.12612612612612611,
+    "sectionAfter": 0.1229729729713907,
+    "measuredReductionPercent": 2.50000000125451
+  }
+}

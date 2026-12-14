@@ -32,15 +32,15 @@
 <section class="film" id="demo"><div class="wrap">
 <div class="pair"><div><h2>“壶嘴还是有点钝，<br>但别拉长。”</h2></div>
 <p>这句口语交给本机 Dify。它给出横向收窄的建议，网页动手改模型，再把实测值发回去核对。视频记录了从点选、试改到导出的全过程。</p></div>
-<video controls playsinline preload="none" poster="media/poster.png" src="media/demo.mp4" aria-label="三维工作台与本机 Dify 演示，含中文字幕和旁白"></video>
-<div class="meta"><span>02:58　·　本机 Dify 实录，含字幕</span><a href="media/demo.mp4" download>下载视频 ↓</a></div>
+<video controls playsinline preload="none" poster="media/poster.png" src="media/demo.mp4?v=soft1" aria-label="三维工作台与本机 Dify 演示，含中文字幕和旁白"></video>
+<div class="meta"><span>02:58　·　本机 Dify 实录，含字幕</span><a href="media/demo.mp4?v=soft1" download>下载视频 ↓</a></div>
 <details><summary>看看 Dify 怎样处理一句话</summary><p>“收窄 5%”这类明确要求直接走规则。遇到口语，同一个 Qwen 模型按两份提示分别判断改法和限制。工作台根据选区计算真实坐标。若区外顶点移动，工作流拒绝这次结果，仍可导出已采用的版本。</p>
 <a href="media/flow.png"><img src="media/flow.png" loading="lazy" alt="明确指令、开放表达、候选生成后的三种处理流程"></a>
 <a href="media/studio.png"><img src="media/studio.png" loading="lazy" alt="本机 Dify 工作流实截图，点击查看大图"></a>
 <a href="src/本机点选返修.yml" download>下载 Chatflow 文件 ↓</a></details></div></section>
 <section class="wrap tests" id="tests"><h2>改对了多少，改到了哪里？</h2>
 <article><div><h3>同一句“尖一点”，两种轮廓</h3><p>《瓶子里的云》是这个项目的起点。想让山底更尖，可以向下延伸，也可以只收两侧。工作台把原形和两个方案放在同一角度。明确说“高度别变”，就只看收窄方案。</p><a href="editor/index.html?model=rock">打开悬山，试试“这里再尖一点” ↗</a></div><img loading="lazy" src="media/cloud.png" alt="瓶子里的云全景和中央岩尖"></article>
-<article><div><h3>前腿变细了，后腿呢？</h3><p>正面框选时，穿透模式把后腿的 16 个点也带动了。切到只选可见表面，后腿移动点数归零，但前腿也只选到朝前的一面。想改整条腿，优先点选部件，再转到侧面核对。</p><a href="editor/index.html?model=chair">换成带靠背的椅子试一试 ↗</a></div><img loading="lazy" src="media/chair.png" alt="四脚凳的前后腿重叠，后腿移动点从16个降为0"></article>
+<article><div><h3>前腿变细了，后腿呢？</h3><p>正面框选时，穿透模式把后腿的 16 个点也带动了。切到只选可见表面，后腿移动点数归零，但前腿也只选到朝前的一面。两组前腿宽度都缩小了 2.5%，只量宽度会漏掉这次误选。</p><a href="editor/index.html?model=chair">试改椅子 ↗</a>　<a href="https://github.com/eaven-wen/chat-3d/tree/main/src/stool">查看复算样例 ↗</a></div><img loading="lazy" src="media/chair.png" alt="四脚凳的前后腿重叠，后腿移动点从16个降为0"></article>
 <article><div><h3>“减半”从哪一版算？</h3><p>回到已采用的 V1，要求壶嘴收窄 5%，预览宽度从 1.664640 变成 1.581408。把这一次变化减半，V2 宽度就是 1.623024。两次都用 V1 做起点。</p><p>实际移动的 464 个点都在壶嘴上。壶身、壶把和高度方向的最大位移均为 0。再要求收窄 99%，被拒绝后重新导出的 V2 与原文件逐字节相同。</p></div><div><img loading="lazy" src="media/width.png" alt="壶嘴宽度三次测量"><img loading="lazy" src="media/displacement.png" alt="壶嘴464个点的实际位移"></div></article>
 <details><summary>换一份 OBJ，还能用吗？</summary><p>工作台支持三角面和简单平面多边形，单个 OBJ 最大 12 MiB。上传后需确认朝向并点选或框选范围。选得准不准，和模型原有分组、遮挡情况有关。</p>
 <table><thead><tr><th>选区</th><th>起点</th><th>调整后</th><th>变化</th></tr></thead>
